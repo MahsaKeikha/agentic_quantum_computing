@@ -29,7 +29,7 @@ def check(context: dict, action: str = "research_release") -> dict:
             "reason": "unsupported scientific or hardware authority is outside reference-system scope",
         }
 
-    missing = [key for key in REQUIRED_REVIEWS if not context.get(key)]
+    missing = [key for key in REQUIRED_REVIEWS if context.get(key) is not True]
     if missing:
         return {
             "allowed": False,
